@@ -1,7 +1,7 @@
 "use client";
 
 
-import {useState} from "react";
+import { useEffect, useState } from "react";
 
 import {
 Menu,
@@ -20,6 +20,55 @@ export default function Navbar(){
 
 
 const [open,setOpen] = useState(false);
+const [activeSection, setActiveSection] = useState("about");
+
+const navItems = [
+{ id: "about", label: "About" },
+{ id: "experience", label: "Experience" },
+{ id: "projects", label: "Projects" },
+{ id: "contact", label: "Contact" },
+];
+
+useEffect(() => {
+const observer = new IntersectionObserver(
+(entries) => {
+let maxRatio = 0;
+let mostVisibleId = activeSection;
+
+entries.forEach((entry) => {
+if (entry.intersectionRatio > maxRatio) {
+maxRatio = entry.intersectionRatio;
+mostVisibleId = entry.target.id;
+}
+});
+
+if (maxRatio > 0) {
+setActiveSection(mostVisibleId);
+}
+},
+{
+root: null,
+rootMargin: "0px 0px -50% 0px",
+threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+}
+);
+
+navItems.forEach((item) => {
+const element = document.getElementById(item.id);
+if (element) {
+observer.observe(element);
+}
+});
+
+return () => {
+observer.disconnect();
+};
+}, [activeSection]);
+
+const getNavItemClassName = (id: string) =>
+activeSection === id
+? "text-white"
+: "text-gray-300 hover:text-white transition";
 
 
 
@@ -54,14 +103,25 @@ justify-between
 >
 
 
-<h1
+<a
+href="#hero"
 className="
+h-10
+w-10
+rounded-full
+bg-white/10
+hover:bg-white/20
+transition
+flex
+items-center
+justify-center
 font-bold
-text-xl
+text-sm
+hover:text-blue-400
 "
 >
 UK
-</h1>
+</a>
 
 
 
@@ -72,26 +132,18 @@ className="
 hidden
 md:flex
 gap-8
-text-gray-300
 "
 >
 
-
-<a href="#about">
-About
+{navItems.map((item) => (
+<a
+key={item.id}
+href={`#${item.id}`}
+className={getNavItemClassName(item.id)}
+>
+{item.label}
 </a>
-
-<a href="#experience">
-Experience
-</a>
-
-<a href="#projects">
-Projects
-</a>
-
-<a href="#contact">
-Contact
-</a>
+))}
 
 
 </div>
@@ -204,32 +256,16 @@ bg-black
 
 >
 
-
+{navItems.map((item) => (
 <a
-className="block"
-href="#about"
-onClick={()=>setOpen(false)}
+key={item.id}
+className={`block ${getNavItemClassName(item.id)}`}
+href={`#${item.id}`}
+onClick={() => setOpen(false)}
 >
-About
+{item.label}
 </a>
-
-
-<a
-className="block"
-href="#projects"
-onClick={()=>setOpen(false)}
->
-Projects
-</a>
-
-
-<a
-className="block"
-href="#contact"
-onClick={()=>setOpen(false)}
->
-Contact
-</a>
+))}
 
 
 </div>

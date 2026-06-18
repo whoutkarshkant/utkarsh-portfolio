@@ -1,73 +1,82 @@
 export const projects = [
+  {
+    title: "MAVIC",
+    challenge:
+      "Enable field sales teams across India to manage operations efficiently.",
 
-{
-title:"Mavic Enterprise Mobile App",
+    solution: [
+      "Real-time location tracking",
+      "Attendance monitoring",
+      "Workflow management",
+      "Actionable push notifications",
+    ],
 
-description:
-"Enterprise sales force application built for field teams with complex business workflows and real-time data handling.",
+    impact:
+      "Used by field sales teams across India for daily business operations.",
 
-tech:[
-"React Native",
-"TypeScript",
-"Redux Toolkit",
-"Firebase",
-"REST API"
-],
+    tech: [
+      "React Native",
+      "TypeScript",
+      "Redux Toolkit",
+      "Firebase",
+    ],
 
-highlights:[
-"Offline-first workflows",
-"Reusable component architecture",
-"Production deployments",
-"Business process automation"
-]
+    storeApps: [
+      {
+        name: "Mavic",
+        playStoreUrl: "https://play.google.com/store/apps/details?id=com.tataconsumer.products.mavic&pcampaignid=web_share",
+        appStoreUrl: null,
+      },
+      {
+        name: "Mavic TSE",
+        playStoreUrl: "https://play.google.com/store/apps/details?id=com.tataconsumer.products.corporate&pcampaignid=web_share",
+        appStoreUrl: "https://apps.apple.com/in/app/mavic-tse/id6590631978",
+      },
+    ],
+  },
 
-},
+  {
+    title: "AI Verification Workflow",
 
+    challenge:
+      "Reduce manual verification effort for enterprise workflows.",
 
+    solution: [
+      "Face detection",
+      "Image comparison",
+      "AI-powered validation",
+      "Workflow automation",
+    ],
 
-{
-title:"AI Image Verification System",
+    impact:
+      "Improved operational efficiency and reduced manual intervention.",
 
-description:
-"AI-powered mobile workflow for image capture, verification and automated validation.",
+    tech: [
+      "React Native",
+      "AI APIs",
+      "Computer Vision",
+    ],
+  },
 
-tech:[
-"React Native",
-"AI APIs",
-"Camera",
-"Image Processing"
-],
+  {
+    title: "Reusable Survey Platform",
 
-highlights:[
-"Camera integration",
-"Image comparison",
-"AI-assisted verification",
-"Real-time processing"
-]
+    challenge:
+      "Build surveys once and integrate across multiple applications.",
 
-},
+    solution: [
+      "Plug-and-play npm package",
+      "Multiple answer formats",
+      "Reusable architecture",
+    ],
 
+    impact:
+      "Reduced integration effort across projects.",
 
-
-{
-title:"Mobile CI/CD Automation",
-
-description:
-"Automated mobile application release pipeline for faster and reliable deployments.",
-
-tech:[
-"Fastlane",
-"Bitrise",
-"Git",
-"CI/CD"
-],
-
-highlights:[
-"Automated builds",
-"Release workflows",
-"Deployment optimization"
-]
-
-}
-
+    tech: [
+      "React Native",
+      "TypeScript",
+      "npm",
+    ],
+  },
 ];

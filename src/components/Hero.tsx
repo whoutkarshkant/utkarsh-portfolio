@@ -23,6 +23,7 @@ export default function Hero(){
 return (
 
 <section
+id="hero"
 className="
 min-h-screen
 flex
@@ -150,7 +151,8 @@ flex-wrap
 >
 
 
-<button
+<a
+href="#projects"
 
 className="
 px-6
@@ -170,7 +172,7 @@ View Projects
 
 <ArrowRight size={18}/>
 
-</button>
+</a>
 
 
 

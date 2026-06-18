@@ -18,13 +18,36 @@ import {
 export default function Experience(){
 
 
-const points = [
-"Developed enterprise-grade React Native applications",
-"Built reusable components and scalable mobile architecture",
-"Integrated REST APIs, Firebase services and third-party SDKs",
-"Worked with Android/iOS native capabilities",
-"Implemented AI-powered mobile workflows",
-"Managed application releases and production deployments"
+const milestones = [
+{
+role: "Associate Consultant",
+company: "Tata Consumer Products Limited - Capgemini",
+period: "Oct 2025 - Present",
+highlights: [
+"Built AI-powered verification workflows with face detection and image comparison in React Native apps.",
+"Integrated modern AI services into enterprise mobile products to improve real-time operational decision making.",
+"Led feature development, mentored junior developers, and drove code quality through reviews and standards.",
+],
+},
+{
+role: "Senior Analyst",
+company: "Tata Consumer Products Limited - Capgemini",
+period: "Aug 2022 - Sep 2025",
+highlights: [
+"Spearheaded React Native development for large-scale sales applications used by nationwide field teams.",
+"Increased daily active users by 50% and contributed to a $1.8M revenue uplift in the first post-launch quarter.",
+"Reduced onboarding time by 30% and improved retention from 60% to 85%.",
+],
+},
+{
+role: "Software Intern",
+company: "Capgemini",
+period: "Feb 2022 - Jul 2022",
+highlights: [
+"Developed React Native asset tracking workflows that reduced processing time by 50%.",
+"Built a reusable npm package that reduced integration effort by 50% across projects.",
+],
+},
 ];
 
 
@@ -90,13 +113,17 @@ pl-8
 
 >
 
+{milestones.map((milestone) => (
 
 <motion.div
 
+key={`${milestone.role}-${milestone.period}`}
 variants={fadeIn}
 
 className="
 relative
+mb-8
+last:mb-0
 "
 
 >
@@ -153,7 +180,7 @@ font-semibold
 "
 >
 
-React Native Engineer
+{milestone.role}
 
 </h3>
 
@@ -165,7 +192,7 @@ mt-1
 "
 >
 
-Capgemini
+{milestone.company}
 
 </p>
 
@@ -179,7 +206,7 @@ text-gray-400
 "
 >
 
-2022 - Present
+{milestone.period}
 
 </span>
 
@@ -198,12 +225,11 @@ space-y-4
 >
 
 
-{
-points.map((item,index)=>(
+{milestone.highlights.map((item) => (
 
 
 <li
-key={index}
+key={item}
 className="
 flex
 gap-3
@@ -221,8 +247,7 @@ className="text-blue-400 mt-1"
 </li>
 
 
-))
-}
+))}
 
 
 
@@ -233,6 +258,8 @@ className="text-blue-400 mt-1"
 
 
 </motion.div>
+
+))}
 
 
 </div>

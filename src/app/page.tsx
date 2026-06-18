@@ -9,6 +9,9 @@ import Projects from "@/sections/Projects";
 import CaseStudies from "@/sections/CaseStudies";
 import Contact from "@/sections/Contact";
 import GithubStats from "@/sections/GithubStats";
+import Impact from "@/sections/Impact";
+import Achievements from "@/sections/Achievements";
+import Leadership from "@/sections/Leadership";
 
 
 export default function Home(){
@@ -25,10 +28,19 @@ return (
 <Hero/>
 
 
+<Impact/>
+
+
 <About/>
 
 
 <Experience/>
+
+
+<Achievements/>
+
+
+<Leadership/>
 
 
 <Skills/>
