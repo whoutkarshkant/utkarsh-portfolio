@@ -42,6 +42,10 @@ const work = [
     tech: ["React Native", "TypeScript", "Redux Toolkit", "Firebase", "Offline-First"],
     links: [
       {
+        label: "Read the case study",
+        href: "/work/mavic",
+      },
+      {
         label: "Mavic on Play Store",
         href: "https://play.google.com/store/apps/details?id=com.tataconsumer.products.mavic",
       },
@@ -227,7 +231,7 @@ function SectionHeading({
 
 export default function Home() {
   return (
-    <main>
+    <main id="main-content">
       <Cursor />
       <Navbar />
       <Hero />
@@ -292,8 +296,9 @@ export default function Home() {
                       <a
                         key={link.href}
                         href={link.href}
-                        target="_blank"
-                        rel="noreferrer"
+                        {...(link.href.startsWith("http")
+                          ? { target: "_blank", rel: "noreferrer" }
+                          : {})}
                         className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-medium text-cream transition-colors hover:border-lime hover:text-lime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
                       >
                         {link.label}

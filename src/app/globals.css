@@ -96,7 +96,7 @@ section {
   --color-ink: #f4f2e9;
   --color-panel: #ebe8da;
   --color-line: #d8d4c2;
-  --color-lime: #5c8a12;
+  --color-lime: #42650b;
   --color-cream: #171a10;
   --color-muted: #5d6052;
   --background: #f4f2e9;
@@ -106,7 +106,7 @@ section {
   -webkit-text-stroke-color: rgba(23, 26, 16, 0.45);
 }
 [data-theme="light"] ::selection {
-  background: #5c8a12;
+  background: #42650b;
   color: #f4f2e9;
 }
 
@@ -125,4 +125,9 @@ section {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-notify { animation: none; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 2px;
 }

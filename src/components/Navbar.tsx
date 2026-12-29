@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowDownToLine, Sun, Moon } from "lucide-react";
 
 const links = [
-  { label: "Work", href: "#work", id: "work" },
-  { label: "Experience", href: "#experience", id: "experience" },
-  { label: "Expertise", href: "#expertise", id: "expertise" },
-  { label: "About", href: "#about", id: "about" },
-  { label: "Contact", href: "#contact", id: "contact" },
+  { label: "Work", href: "/#work", id: "work" },
+  { label: "Experience", href: "/#experience", id: "experience" },
+  { label: "Expertise", href: "/#expertise", id: "expertise" },
+  { label: "About", href: "/#about", id: "about" },
+  { label: "Contact", href: "/#contact", id: "contact" },
+  { label: "Notes", href: "/notes", id: "notes" },
 ];
 
 export default function Navbar() {
@@ -86,7 +87,7 @@ export default function Navbar() {
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8"
       >
         <a
-          href="#top"
+          href="/"
           className="font-display text-lg font-bold tracking-tight text-cream"
         >
           UKK<span className="text-lime">.</span>
