@@ -121,6 +121,12 @@ export default function RootLayout({
     <html lang="en" className={`${space.variable} ${inter.variable}`}>
       <head>
         <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}",
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />

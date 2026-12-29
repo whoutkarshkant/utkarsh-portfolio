@@ -2,6 +2,10 @@ import Image from "next/image";
 import { ArrowUpRight, Mail } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import Reveal from "@/components/Reveal";
+import CountUp from "@/components/CountUp";
+import Cursor from "@/components/Cursor";
+import CopyEmail from "@/components/CopyEmail";
 
 const metrics = [
   { value: "8,000", label: "field sales reps on MAVIC" },
@@ -133,6 +137,76 @@ const expertise = [
   },
 ];
 
+function ProjectVisual({ index }: { index: string }) {
+  if (index === "01") {
+    return (
+      <div aria-hidden className="rounded-3xl border border-line bg-panel p-5">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
+          MAVIC · Live on stores
+        </p>
+        <div className="mt-4 space-y-2.5">
+          {["Route sync", "Attendance", "Approvals"].map((row, i) => (
+            <div key={row} className="flex items-center justify-between rounded-xl bg-ink px-3.5 py-2.5">
+              <span className="text-sm text-cream">{row}</span>
+              <span className="font-display text-sm font-bold text-lime">
+                {["8,000 reps", "Daily", "1-tap"][i]}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (index === "02") {
+    return (
+      <div aria-hidden className="rounded-3xl border border-line bg-panel p-5">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
+          Face match · Verified
+        </p>
+        <div className="relative mx-auto mt-4 h-28 w-28 rounded-full border-2 border-dashed border-lime/60">
+          <span className="absolute inset-3 rounded-full border border-line" />
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-display text-lg font-bold text-lime">
+            98%
+          </span>
+        </div>
+        <p className="mt-3 text-center text-xs text-muted">Illustrative confidence score</p>
+      </div>
+    );
+  }
+  if (index === "03") {
+    return (
+      <div aria-hidden className="relative overflow-hidden rounded-3xl border border-line bg-panel p-5">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
+          AR viewfinder
+        </p>
+        <div className="relative mt-4 h-28 rounded-2xl border border-lime/40">
+          <span className="absolute left-3 top-3 h-5 w-5 border-l-2 border-t-2 border-lime" />
+          <span className="absolute right-3 top-3 h-5 w-5 border-r-2 border-t-2 border-lime" />
+          <span className="absolute bottom-3 left-3 h-5 w-5 border-b-2 border-l-2 border-lime" />
+          <span className="absolute bottom-3 right-3 h-5 w-5 border-b-2 border-r-2 border-lime" />
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime px-3 py-1 text-xs font-bold text-ink">
+            Step 3 of 5
+          </span>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div aria-hidden className="rounded-3xl border border-line bg-panel p-5 font-mono text-[13px] leading-relaxed">
+      <p className="text-muted">$ npm install survey-module</p>
+      <p className="mt-2 text-cream">
+        <span className="text-lime">import</span> Survey{" "}
+        <span className="text-lime">from</span>{" "}
+        <span className="text-muted">&quot;survey-module&quot;</span>;
+      </p>
+      <p className="text-cream">
+        &lt;<span className="text-lime">Survey</span> config=&#123;answers&#125; /&gt;
+      </p>
+      <p className="mt-2 text-muted">{"// -50% integration effort"}</p>
+    </div>
+  );
+}
+
 function SectionHeading({
   index,
   title,
@@ -154,6 +228,7 @@ function SectionHeading({
 export default function Home() {
   return (
     <main>
+      <Cursor />
       <Navbar />
       <Hero />
 
@@ -163,7 +238,7 @@ export default function Home() {
           {metrics.map((m) => (
             <div key={m.label} className="px-2 py-7 text-center lg:py-9">
               <p className="font-display text-3xl font-bold text-lime sm:text-4xl">
-                {m.value}
+                <CountUp value={m.value} />
               </p>
               <p className="mt-1.5 text-xs leading-snug text-muted sm:text-sm">
                 {m.label}
@@ -174,7 +249,7 @@ export default function Home() {
       </section>
 
       {/* marquee */}
-      <div aria-hidden className="overflow-hidden border-b border-line py-4">
+      <div aria-hidden className="marquee-wrap overflow-hidden border-b border-line py-4">
         <div className="animate-marquee flex w-max items-center gap-8 pr-8">
           {[...marquee, ...marquee].map((item, i) => (
             <span
@@ -193,8 +268,8 @@ export default function Home() {
         <SectionHeading index="01" title="Selected work" />
         <div>
           {work.map((project) => (
+            <Reveal key={project.index}>
             <article
-              key={project.index}
               className="group grid gap-6 border-t border-line py-12 transition-colors last:border-b hover:bg-panel/60 lg:grid-cols-[90px_1.4fr_1fr] lg:gap-10 lg:px-6"
             >
               <span className="text-stroke font-display text-6xl font-bold leading-none">
@@ -229,7 +304,8 @@ export default function Home() {
                 )}
               </div>
               <div>
-                <ul className="space-y-2.5">
+                <ProjectVisual index={project.index} />
+                <ul className="mt-7 space-y-2.5">
                   {project.outcomes.map((outcome) => (
                     <li
                       key={outcome}
@@ -252,6 +328,7 @@ export default function Home() {
                 </div>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -385,6 +462,7 @@ export default function Home() {
               <Mail size={18} aria-hidden />
               utkarshkantkhare@gmail.com
             </a>
+            <CopyEmail />
             <a
               href="/resume.pdf"
               download="Utkarsh-Kant-Khare-Resume.pdf"

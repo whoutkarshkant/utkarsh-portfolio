@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, MapPin, Bell, Check, X } from "lucide-react";
 
 function PhoneMockup() {
@@ -37,7 +40,7 @@ function PhoneMockup() {
             <p className="mt-1.5 text-[10px] font-medium">16 visited · offline sync on</p>
           </div>
 
-          <div className="rounded-2xl border border-line bg-panel p-3.5">
+          <div className="animate-notify rounded-2xl border border-line bg-panel p-3.5">
             <div className="flex items-start gap-2.5">
               <span className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-lime/15 text-lime">
                 <Bell size={14} />
@@ -71,6 +74,33 @@ function PhoneMockup() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function Tilt({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [transform, setTransform] = useState("");
+
+  const onMove = (e: React.MouseEvent) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTransform(
+      `perspective(900px) rotateY(${px * 10}deg) rotateX(${-py * 8}deg)`
+    );
+  };
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={() => setTransform("")}
+      style={{ transform, transition: "transform 0.25s ease-out" }}
+    >
+      {children}
     </div>
   );
 }
@@ -131,7 +161,9 @@ export default function Hero() {
         </div>
 
         <div className="animate-rise rise-2 relative">
-          <PhoneMockup />
+          <Tilt>
+            <PhoneMockup />
+          </Tilt>
           <p className="mt-5 text-center text-xs text-muted">
             MAVIC field-sales app — illustrative UI
           </p>
