@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowDownToLine, Sun, Moon } from "lucide-react";
 
 const links = [
@@ -14,18 +14,29 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("");
   const [light, setLight] = useState(false);
 
   useEffect(() => {
     setLight(document.documentElement.dataset.theme === "light");
-    const onScroll = () => {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
       setScrolled(window.scrollY > 24);
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+      const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
     };
-    onScroll();
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const observer = new IntersectionObserver(
@@ -65,9 +76,10 @@ export default function Navbar() {
       }`}
     >
       <div
+        ref={progressRef}
         aria-hidden
-        className="absolute left-0 top-0 h-0.5 bg-lime transition-[width] duration-150"
-        style={{ width: `${progress * 100}%` }}
+        className="absolute left-0 top-0 h-0.5 w-full origin-left bg-lime will-change-transform"
+        style={{ transform: "scaleX(0)" }}
       />
       <nav
         aria-label="Primary"
