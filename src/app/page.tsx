@@ -417,6 +417,15 @@ export default function Home() {
                   @ritzhospitality.lucknow
                   <ArrowUpRight size={17} aria-hidden />
                 </a>
+                <a
+                  href="https://ritzhospitality.vercel.app"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-cream transition-colors hover:border-lime hover:text-lime"
+                >
+                  ritzhospitality.vercel.app
+                  <ArrowUpRight size={17} aria-hidden />
+                </a>
               </div>
             </div>
             <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line">
