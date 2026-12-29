@@ -387,6 +387,56 @@ export default function Home() {
         </div>
       </section>
 
+      {/* venture */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+          <Reveal>
+          <div className="grid gap-10 rounded-3xl border border-line bg-panel p-8 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lime">
+                Founder · Beyond the day job
+              </p>
+              <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-cream sm:text-5xl">
+                Building Ritz Hospitality.
+              </h2>
+              <p className="mt-5 max-w-xl leading-relaxed text-muted">
+                A premium short-stay brand in Lucknow, starting with Ritz Villa —
+                a 5BHK whole-villa property in Gomti Nagar. I own the full stack
+                of the business: brand and product strategy, pricing and revenue
+                management, guest experience, operations and vendors — and the
+                technology layer, from the booking website to Instagram growth
+                systems and automation. Product thinking, applied to a real P&amp;L.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href="https://www.instagram.com/ritzhospitality.lucknow"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 font-semibold text-ink transition-transform hover:-translate-y-0.5"
+                >
+                  @ritzhospitality.lucknow
+                  <ArrowUpRight size={17} aria-hidden />
+                </a>
+              </div>
+            </div>
+            <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line">
+              {[
+                ["Brand & product", "Strategy, positioning, UX"],
+                ["Revenue", "Pricing, occupancy, channels"],
+                ["Operations", "Guests, vendors, quality"],
+                ["Technology", "Website, automation, analytics"],
+              ].map(([title, sub]) => (
+                <li key={title} className="bg-ink p-5">
+                  <p className="font-display font-bold text-cream">{title}</p>
+                  <p className="mt-1 text-sm text-muted">{sub}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* about */}
       <section id="about" className="border-y border-line bg-panel/50">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[380px_1fr]">
