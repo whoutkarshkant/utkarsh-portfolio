@@ -1,13 +1,10 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Utkarsh Kant Khare Portfolio";
-export const size = {
-  width: 1200,
-  height: 630,
-};
+export const alt = "Utkarsh Kant Khare — Senior React Native Engineer";
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function TwitterImage() {
+export default function Image() {
   return new ImageResponse(
     (
       <div
@@ -17,63 +14,55 @@ export default function TwitterImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px",
-          background:
-            "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0b1120 100%)",
-          color: "#f8fafc",
+          padding: "64px",
+          background: "#0a0b08",
+          color: "#f2f0e6",
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "14px",
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
           <div
             style={{
-              width: "56px",
-              height: "56px",
-              borderRadius: "9999px",
-              background: "rgba(255,255,255,0.16)",
               display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "24px",
-              fontWeight: 700,
+              fontSize: "34px",
+              fontWeight: 800,
+              letterSpacing: "-1px",
             }}
           >
-            UK
+            UKK<span style={{ color: "#c8f169" }}>.</span>
           </div>
-          <p style={{ fontSize: "28px", opacity: 0.9, margin: 0 }}>
-            Senior React Native Engineer
-          </p>
+          <div
+            style={{
+              display: "flex",
+              border: "1px solid #262a1e",
+              borderRadius: "999px",
+              padding: "8px 18px",
+              fontSize: "22px",
+              color: "#a8ab9c",
+            }}
+          >
+            Senior React Native Engineer · 4.5+ years
+          </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <h1 style={{ margin: 0, fontSize: "68px", lineHeight: 1.05, letterSpacing: "-1.2px" }}>
-            Utkarsh Kant Khare
-          </h1>
-          <p style={{ margin: 0, fontSize: "34px", opacity: 0.92 }}>
-            Building production-grade mobile apps and AI-powered workflows.
-          </p>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", fontSize: "84px", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-2px" }}>
+            I build mobile products
+          </div>
+          <div style={{ display: "flex", fontSize: "84px", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-2px" }}>
+            that <span style={{ color: "#c8f169", marginLeft: "18px" }}>move numbers.</span>
+          </div>
+          <div style={{ display: "flex", marginTop: "28px", fontSize: "28px", color: "#a8ab9c" }}>
+            Lead developer of MAVIC · 8,000 field reps · +50% DAU · $1.8M uplift
+          </div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            fontSize: "26px",
-            opacity: 0.9,
-          }}
-        >
-          <span>React Native | Enterprise Mobile</span>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "24px", color: "#a8ab9c" }}>
+          <span>Utkarsh Kant Khare</span>
           <span>utkarshkantkhare.vercel.app</span>
         </div>
       </div>
     ),
-    size
+    { ...size }
   );
 }

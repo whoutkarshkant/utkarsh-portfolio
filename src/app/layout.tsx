@@ -1,5 +1,5 @@
 import "./globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 
 const space = Space_Grotesk({
@@ -18,6 +18,11 @@ const siteUrl = "https://utkarshkantkhare.vercel.app";
 const siteTitle = "Utkarsh Kant Khare | Senior React Native Engineer";
 const siteDescription =
   "Senior React Native engineer building AI-powered mobile products at enterprise scale. Lead developer of MAVIC, used by 8,000 field sales representatives across India.";
+
+export const viewport: Viewport = {
+  themeColor: "#0a0b08",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

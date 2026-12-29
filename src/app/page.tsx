@@ -318,6 +318,7 @@ export default function Home() {
               alt="Portrait of Utkarsh Kant Khare"
               width={760}
               height={760}
+              sizes="(max-width: 640px) 90vw, 380px"
               className="relative aspect-square w-full rounded-[2rem] object-cover"
             />
           </div>
