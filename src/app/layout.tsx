@@ -27,6 +27,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: { google: "yAiFum3VhjfxUKhtiwlwLOvFyKPr3UuLQOpNrbWkQEw" },
   title: siteTitle,
   description: siteDescription,
   keywords: [
